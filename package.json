@@ -1,0 +1,9 @@
+{
+  "name": "chatlayer",
+  "version": "1.0.0",
+  "description": "A lightweight Twitch chat overlay",
+  "main": "main.js",
+  "scripts": {"start": "electron .", "preview": "npx --yes serve . -l 3000", "dist": "electron-builder --win"},
+  "devDependencies": {"electron": "^33.4.11", "electron-builder": "^25.1.8"},
+  "build": {"appId": "app.chatlayer.overlay", "productName": "Chatlayer", "files": ["main.js", "preload.js", "index.html", "style.css", "app.js"], "win": {"target": "portable"}}
+}
