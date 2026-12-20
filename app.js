@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-const desktop = window.desktop;
+const desktopBridge = window.desktop;
 let socket = null, overlay = false, manualClose = false, reconnectTimer, reconnectAttempts = 0;
 const channel = $('channel'), messages = $('messages');
 channel.value = localStorage.getItem('channel') || '';
@@ -32,9 +32,9 @@ function connect() {
   ws.onclose = () => { if (socket !== ws || manualClose) return; status('Соединение потеряно. Переподключение…', 'error'); reconnectTimer = setTimeout(connect, Math.min(30000, 2000 * 2 ** reconnectAttempts++)); };
 }
 $('connect').addEventListener('click', connect); channel.addEventListener('keydown', e => { if (e.key === 'Enter') connect(); });
-function setOverlay(value) { overlay = value; document.body.style.background = value ? 'transparent' : '#101014'; $('app').classList.toggle('overlay', value); if (desktop) { desktop.clickThrough(false); desktop.overlay(value); } }
-$('launch').addEventListener('click', () => { if (!desktop) { alert('Оверлей доступен в настольном приложении. Запустите Chatlayer через Electron.'); return; } setOverlay(true); });
+function setOverlay(value) { overlay = value; document.body.style.background = value ? 'transparent' : '#101014'; $('app').classList.toggle('overlay', value); if (desktopBridge) { desktopBridge.clickThrough(false); desktopBridge.overlay(value); } }
+$('launch').addEventListener('click', () => { if (!desktopBridge) { alert('Оверлей доступен в настольном приложении. Запустите Chatlayer через Electron.'); return; } setOverlay(true); });
 $('overlay-close').addEventListener('click', () => setOverlay(false)); $('exit-overlay').addEventListener('click', () => setOverlay(false));
-$('lock').addEventListener('click', () => desktop?.clickThrough(true));
-$('minimize').addEventListener('click', () => desktop?.action('minimize')); $('close').addEventListener('click', () => desktop?.action('close'));
-if (desktop) desktop.onUnlock(() => { desktop.clickThrough(false); });
+$('lock').addEventListener('click', () => desktopBridge?.clickThrough(true));
+$('minimize').addEventListener('click', () => desktopBridge?.action('minimize')); $('close').addEventListener('click', () => desktopBridge?.action('close'));
+if (desktopBridge) desktopBridge.onUnlock(() => { desktopBridge.clickThrough(false); });
